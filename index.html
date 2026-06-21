@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kopi Arabika Low Acid Palintang | Ramah Lambung - Titik Kopi</title>
+<meta name="description" content="Kopi Arabika Palintang low acid, ramah untuk lambung sensitif, dengan rasa khas gula aren saat diteguk. Dari ketinggian 1400-1600 MDPL. 200g, Rp99.000.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bean: #1b120d;
+    --bean-deep: #110b08;
+    --parchment: #f1e6d2;
+    --amber: #c98a3c;
+    --rind: #7a5230;
+    --citrus: #d9a441;
+    --line: rgba(241,230,210,0.16);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background: var(--bean);
+    color: var(--parchment);
+    font-family: 'Space Grotesk', sans-serif;
+    line-height: 1.5;
+    overflow-x:hidden;
+  }
+  h1,h2,h3, .display{
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  a{color:inherit;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 24px;}
+
+  /* contour lines background motif - represents altitude 1400-1600 MDPL */
+  .contours{
+    position:absolute; inset:0; z-index:0; opacity:0.5; pointer-events:none;
+  }
+  .contours svg{width:100%; height:100%;}
+
+  header{
+    position:relative; z-index:2;
+    display:flex; justify-content:space-between; align-items:center;
+    padding: 22px 24px;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Fraunces', serif; font-weight:700; font-size:1.1rem; letter-spacing:0.02em;
+  }
+  .logo .mark{
+    width:30px; height:30px; border-radius:50%;
+    background: var(--amber);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--bean-deep); font-size:1rem; font-weight:700;
+  }
+  .badge-mini{
+    font-size:0.72rem; color:var(--amber); letter-spacing:0.12em; text-transform:uppercase;
+  }
+
+  /* HERO */
+  .hero{
+    position:relative;
+    min-height: 92vh;
+    display:flex; align-items:center;
+    padding: 60px 0 80px;
+  }
+  .hero-grid{
+    position:relative; z-index:2;
+    display:grid; grid-template-columns: 1.1fr 0.9fr; gap:48px; align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:0.78rem; letter-spacing:0.14em; text-transform:uppercase;
+    color: var(--citrus); margin-bottom:22px;
+  }
+  .eyebrow::before{content:""; width:24px; height:1px; background:var(--citrus); display:inline-block;}
+  .hero h1{
+    font-size: clamp(2.4rem, 5.6vw, 4.1rem);
+    line-height: 1.04;
+    margin-bottom: 22px;
+  }
+  .hero h1 em{
+    font-style: italic; color: var(--citrus);
+  }
+  .hero p.lead{
+    font-size: 1.08rem; color: rgba(241,230,210,0.78);
+    max-width: 46ch; margin-bottom: 34px;
+  }
+  .cta-row{display:flex; gap:14px; flex-wrap:wrap; align-items:center;}
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding: 15px 26px; border-radius: 999px;
+    font-weight:600; font-size:0.95rem; text-decoration:none;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .btn-primary{
+    background: var(--citrus); color: var(--bean-deep);
+    box-shadow: 0 8px 24px rgba(217,164,65,0.25);
+  }
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 12px 30px rgba(217,164,65,0.35);}
+  .btn-ghost{
+    border: 1px solid var(--line); color: var(--parchment);
+  }
+  .btn-ghost:hover{ border-color: var(--citrus); color: var(--citrus); }
+
+  .price-tag{
+    margin-top: 36px; display:flex; align-items:baseline; gap:10px;
+  }
+  .price-tag .amount{ font-family:'Fraunces',serif; font-size:1.8rem; color: var(--citrus); }
+  .price-tag .unit{ font-size:0.85rem; color:rgba(241,230,210,0.6); }
+
+  .hero-visual{
+    position:relative; display:flex; justify-content:center;
+  }
+  .pack-card{
+    position:relative;
+    width: 100%; max-width:340px;
+    background: linear-gradient(160deg, #241710, #150d09);
+    border:1px solid var(--line);
+    border-radius: 18px;
+    padding: 28px;
+  }
+  .pack-card .tier{
+    font-size:0.7rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--citrus);
+    display:flex; justify-content:space-between; margin-bottom:18px;
+  }
+  .pack-card .name{ font-family:'Fraunces',serif; font-size:1.6rem; margin-bottom:6px; }
+  .pack-card .sub{ font-size:0.85rem; color:rgba(241,230,210,0.6); margin-bottom:22px; }
+  .altitude-bar{
+    display:flex; flex-direction:column; gap:6px; margin-bottom:22px;
+  }
+  .altitude-bar .row{ display:flex; justify-content:space-between; font-size:0.78rem; color:rgba(241,230,210,0.55); }
+  .altitude-track{ height:4px; background:rgba(241,230,210,0.12); border-radius:4px; overflow:hidden; }
+  .altitude-fill{ height:100%; width:78%; background: linear-gradient(90deg, var(--rind), var(--citrus)); }
+  .tags{ display:flex; flex-wrap:wrap; gap:8px; }
+  .tag{
+    font-size:0.72rem; padding:6px 12px; border-radius:999px;
+    border:1px solid var(--line); color:rgba(241,230,210,0.75);
+  }
+
+  /* TESTIMONIALS */
+  .testi-grid{
+    display:grid; grid-template-columns: repeat(3, 1fr); gap:20px;
+  }
+  .testi-card{
+    background: rgba(241,230,210,0.03);
+    border:1px solid var(--line); border-radius:14px;
+    padding: 26px 24px;
+  }
+  .testi-card .stars{ color: var(--citrus); font-size:0.8rem; letter-spacing:2px; margin-bottom:14px; }
+  .testi-card p{ font-size:0.92rem; color:rgba(241,230,210,0.78); margin-bottom:18px; }
+  .testi-meta{ display:flex; align-items:center; gap:10px; }
+  .testi-avatar{
+    width:32px; height:32px; border-radius:50%;
+    background: linear-gradient(135deg, var(--rind), var(--amber));
+    display:flex; align-items:center; justify-content:center;
+    font-size:0.75rem; font-weight:600; color: var(--bean-deep);
+  }
+  .testi-meta .name{ font-size:0.85rem; font-weight:600; }
+  .testi-meta .ctx{ font-size:0.74rem; color:rgba(241,230,210,0.45); }
+
+
+  .carousel-section{ padding: 70px 0 90px; }
+  .carousel-track{
+    display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch; padding: 4px 24px 18px;
+    scrollbar-width: none;
+  }
+  .carousel-track::-webkit-scrollbar{ display:none; }
+  .carousel-slide{
+    flex: 0 0 auto; width: min(78vw, 380px);
+    scroll-snap-align: center;
+    border-radius: 16px; overflow:hidden;
+    border:1px solid var(--line);
+    background:#000;
+  }
+  .carousel-slide img{ width:100%; height:100%; aspect-ratio: 4/5; object-fit:cover; display:block; }
+  .carousel-dots{ display:flex; justify-content:center; gap:8px; margin-top: 6px; }
+  .carousel-dots .dot-i{
+    width:7px; height:7px; border-radius:50%; background: var(--line);
+  }
+  .carousel-dots .dot-i.active{ background: var(--citrus); }
+  .carousel-nav{ display:flex; justify-content:center; gap:14px; margin-top:18px; }
+  .carousel-nav button{
+    width:42px; height:42px; border-radius:50%; border:1px solid var(--line);
+    background:transparent; color:var(--parchment); font-size:1.1rem; cursor:pointer;
+  }
+  .carousel-nav button:hover{ border-color:var(--citrus); color:var(--citrus); }
+
+
+  section{ position:relative; z-index:2; padding: 88px 0; }
+  .section-head{ max-width:560px; margin-bottom:48px; }
+  .section-head .eyebrow{margin-bottom:14px;}
+  .section-head h2{ font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
+  .section-head p{ color: rgba(241,230,210,0.65); margin-top:14px; }
+
+  .notes-grid{
+    display:grid; grid-template-columns: repeat(4, 1fr); gap:1px;
+    background: var(--line); border:1px solid var(--line); border-radius:16px; overflow:hidden;
+  }
+  .note-cell{
+    background: var(--bean); padding: 30px 22px;
+  }
+  .note-cell .glyph{ font-size:1.6rem; margin-bottom:14px; display:block; }
+  .note-cell h3{ font-size:1rem; font-weight:600; margin-bottom:6px; }
+  .note-cell p{ font-size:0.85rem; color:rgba(241,230,210,0.55); }
+
+  /* ORIGIN */
+  .origin{
+    background: linear-gradient(180deg, var(--bean), #140d09);
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  }
+  .origin-grid{ display:grid; grid-template-columns: 0.8fr 1.2fr; gap:56px; align-items:center; }
+  .origin-figure{
+    position:relative; aspect-ratio: 4/5; border-radius:18px; overflow:hidden;
+    background: radial-gradient(circle at 30% 20%, #3a2615, #150d09 70%);
+    border:1px solid var(--line);
+    display:flex; align-items:flex-end; padding:26px;
+  }
+  .origin-figure .stat{
+    font-family:'Fraunces',serif; font-size:2.6rem; color:var(--citrus); line-height:1;
+  }
+  .origin-figure .stat-label{ font-size:0.75rem; color:rgba(241,230,210,0.6); letter-spacing:0.08em; text-transform:uppercase; margin-top:6px;}
+  .origin-copy p{ color: rgba(241,230,210,0.72); margin-bottom:16px; max-width:52ch; }
+  .process-pills{ display:flex; gap:10px; margin-top:22px; flex-wrap:wrap; }
+  .process-pills span{
+    font-size:0.78rem; padding:8px 14px; border-radius:999px;
+    background: rgba(217,164,65,0.1); color: var(--citrus); border:1px solid rgba(217,164,65,0.25);
+  }
+
+  /* GRIND GUIDE */
+  .grind-list{ display:flex; flex-direction:column; border-top:1px solid var(--line); }
+  .grind-row{
+    display:grid; grid-template-columns: 60px 140px 1fr; gap:20px; align-items:center;
+    padding: 24px 0; border-bottom:1px solid var(--line);
+  }
+  .grind-row .index{ font-family:'Fraunces',serif; color:rgba(241,230,210,0.3); font-size:1.1rem; }
+  .grind-row .label{ font-weight:600; font-size:1rem; }
+  .grind-row .method{ color: rgba(241,230,210,0.6); font-size:0.92rem; }
+  .grind-swatch{
+    width:34px; height:34px; border-radius:8px; margin-right:14px; display:inline-block; vertical-align:middle;
+  }
+  .swatch-coarse{ background: linear-gradient(135deg,#5c4023,#3c2a17); }
+  .swatch-medium{ background: linear-gradient(135deg,#7a5230,#4f361d); }
+  .swatch-fine{ background: linear-gradient(135deg,#9c6a36,#6b4823); }
+
+  /* TRUST */
+  .trust-row{ display:flex; gap:40px; flex-wrap:wrap; align-items:center; }
+  .trust-item{ display:flex; align-items:center; gap:12px; }
+  .trust-item .dot{
+    width:38px; height:38px; border-radius:50%; border:1px solid var(--citrus);
+    display:flex; align-items:center; justify-content:center; color:var(--citrus); font-size:1rem;
+  }
+  .trust-item span.label{ font-size:0.9rem; color:rgba(241,230,210,0.8); }
+
+  /* FINAL CTA */
+  .final-cta{
+    text-align:center; padding: 100px 24px;
+    background: radial-gradient(ellipse at 50% 0%, rgba(217,164,65,0.08), transparent 60%);
+  }
+  .final-cta h2{ font-size: clamp(2rem, 4.4vw, 3.2rem); margin-bottom:18px; }
+  .final-cta p{ color:rgba(241,230,210,0.65); max-width:48ch; margin:0 auto 36px; }
+
+  footer{
+    border-top:1px solid var(--line); padding: 32px 24px;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+    font-size:0.8rem; color:rgba(241,230,210,0.45);
+  }
+
+  /* whatsapp floating */
+  .wa-float{
+    position:fixed; bottom:22px; right:22px; z-index:50;
+    background: var(--citrus); color: var(--bean-deep);
+    width:58px; height:58px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow: 0 10px 28px rgba(217,164,65,0.4);
+    text-decoration:none; font-size:1.5rem;
+  }
+
+  @media (max-width: 860px){
+    .hero-grid, .origin-grid{ grid-template-columns: 1fr; }
+    .notes-grid{ grid-template-columns: repeat(2,1fr); }
+    .testi-grid{ grid-template-columns: 1fr; }
+    .hero{ min-height:auto; padding-top:30px;}
+    .grind-row{ grid-template-columns: 40px 1fr; }
+    .grind-row .method{ grid-column: 2 / 3; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="contours">
+  <svg viewBox="0 0 1080 1400" preserveAspectRatio="none">
+    <path d="M -50 200 Q 300 100 600 220 T 1150 180" stroke="#d9a441" stroke-width="1" fill="none"/>
+    <path d="M -50 280 Q 320 180 600 300 T 1150 260" stroke="#d9a441" stroke-width="1" fill="none"/>
+    <path d="M -50 360 Q 340 260 600 380 T 1150 340" stroke="#d9a441" stroke-width="1" fill="none"/>
+    <path d="M -50 1100 Q 300 1000 600 1120 T 1150 1080" stroke="#7a5230" stroke-width="1" fill="none"/>
+    <path d="M -50 1180 Q 320 1080 600 1200 T 1150 1160" stroke="#7a5230" stroke-width="1" fill="none"/>
+  </svg>
+</div>
+
+<header>
+  <div class="logo"><img src="assets/logo.jpg" alt="Titik Kopi" style="height:34px; width:auto; mix-blend-mode:multiply;"></div>
+  <div class="badge-mini">Arabika Palintang · 1400–1600 MDPL</div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Awal Cita Rasa Sejati</div>
+      <h1>Kopi Arabika <em>Low Acid</em> dari Dataran Tinggi, Ramah untuk Lambung Sensitif</h1>
+      <p class="lead">Arabika full wash dari Palintang, diproses washed &amp; sun dried. Low acid, low body, dengan rasa khas gula aren yang muncul saat diteguk, dipadu sentuhan citrus-berry.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://wa.me/6285711167849?text=Halo%20Titik%20Kopi%2C%20saya%20mau%20pesan%20Arabika%20Palintang%20200g" target="_blank" rel="noopener">
+          Pesan via WhatsApp →
+        </a>
+        <a class="btn btn-ghost" href="https://s.shopee.co.id/30lnDwixBD" target="_blank" rel="noopener">
+          Beli di Shopee
+        </a>
+      </div>
+      <div class="price-tag">
+        <span class="amount">Rp99.000</span>
+        <span class="unit">/ kemasan 200g</span>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="pack-card">
+        <div class="tier"><span>100% Arabica</span><span>Medium Roast</span></div>
+        <div class="name">Palintang</div>
+        <div class="sub">Process: Washed · Sun Dried</div>
+        <div class="altitude-bar">
+          <div class="row"><span>Altitude</span><span>1400–1600 MDPL</span></div>
+          <div class="altitude-track"><div class="altitude-fill"></div></div>
+        </div>
+        <div class="tags">
+          <span class="tag">Low Acid</span>
+          <span class="tag">Low Body</span>
+          <span class="tag">Palm Sugar</span>
+          <span class="tag">Berry · Banana · Citrus</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="carousel-section">
+  <div class="wrap section-head" style="margin-bottom:24px;">
+    <div class="eyebrow">Galeri Produk</div>
+    <h2 style="font-size:clamp(1.6rem,3vw,2.2rem);">Lihat lebih dekat.</h2>
+  </div>
+  <div class="carousel-track" id="carouselTrack">
+    <div class="carousel-slide"><img src="assets/product-1.jpg" alt="Kemasan Titik Kopi Palintang 200g" loading="lazy"></div>
+    <div class="carousel-slide"><img src="assets/product-5.png" alt="Kopi Arabica Palintang, tiga pilihan roast" loading="lazy"></div>
+    <div class="carousel-slide"><img src="assets/product-2.jpg" alt="Grind size guide Titik Kopi" loading="lazy"></div>
+    <div class="carousel-slide"><img src="assets/product-3.jpg" alt="Arabika Full Wash Palintang Medium Roast" loading="lazy"></div>
+    <div class="carousel-slide"><img src="assets/product-4.jpg" alt="Profil rasa Titik Kopi - low body, low acid, palm sugar, berry banana citrus" loading="lazy"></div>
+  </div>
+  <div class="carousel-nav">
+    <button id="carPrev" aria-label="Sebelumnya">←</button>
+    <button id="carNext" aria-label="Berikutnya">→</button>
+  </div>
+</section>
+
+<section id="tasting">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Profil Rasa</div>
+      <h2>Yang bikin Palintang beda dari kopi pasaran.</h2>
+      <p>Empat catatan rasa utama dari proses washed dan sun dried — diuji langsung dari biji ke cangkir.</p>
+    </div>
+    <div class="notes-grid">
+      <div class="note-cell">
+        <span class="glyph">🍯</span>
+        <h3>Palm Sugar</h3>
+        <p>Ada rasa khas gula aren &amp; karamel yang muncul saat diteguk, bukan rasa manis tambahan.</p>
+      </div>
+      <div class="note-cell">
+        <span class="glyph">🍋</span>
+        <h3>Citrus</h3>
+        <p>Sentuhan asam ringan yang segar, bukan asam yang menusuk.</p>
+      </div>
+      <div class="note-cell">
+        <span class="glyph">🍌</span>
+        <h3>Banana</h3>
+        <p>Nada buah matang yang melembutkan keseluruhan rasa.</p>
+      </div>
+      <div class="note-cell">
+        <span class="glyph">🫐</span>
+        <h3>Berry</h3>
+        <p>Aroma buah beri samar di setiap tegukan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="origin">
+  <div class="wrap origin-grid">
+    <div class="origin-figure">
+      <div>
+        <div class="stat">1400–1600</div>
+        <div class="stat-label">Meter di atas permukaan laut</div>
+      </div>
+    </div>
+    <div class="origin-copy">
+      <div class="eyebrow">Origin</div>
+      <h2 style="font-size:clamp(1.8rem,3.2vw,2.4rem); margin-bottom:18px;">Tumbuh di dataran tinggi Palintang.</h2>
+      <p>Ketinggian ini memberi waktu pematangan biji yang lebih lambat — hasilnya karakter rasa yang lebih kompleks dengan jejak khas gula aren yang sulit ditemukan di kopi dataran rendah.</p>
+      <p>Diproses dengan dua metode sekaligus: washed untuk kebersihan rasa, dan sun dried untuk kedalaman karakter.</p>
+      <div class="process-pills">
+        <span>Washed</span>
+        <span>Sun Dried</span>
+        <span>Halal Indonesia</span>
+        <span>P-IRT Terdaftar</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Lihat Langsung</div>
+      <h2>Proses di balik setiap pack.</h2>
+      <p>Dari biji pilihan sampai siap dikemas — tanpa potong kompas.</p>
+    </div>
+    <div style="position:relative; border-radius:18px; overflow:hidden; border:1px solid var(--line); background:#000;">
+      <video controls playsinline preload="metadata" style="width:100%; display:block; max-height:560px; object-fit:contain; background:#000;">
+        <source src="assets/proses.mp4" type="video/mp4">
+        Browser kamu tidak mendukung pemutar video.
+      </video>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Panduan Seduh</div>
+      <h2>Satu kopi, banyak cara nikmat.</h2>
+      <p>Pilih ukuran giling sesuai metode seduh favoritmu.</p>
+    </div>
+    <div class="grind-list">
+      <div class="grind-row">
+        <div class="index">01</div>
+        <div class="label"><span class="grind-swatch swatch-coarse"></span>Coarse</div>
+        <div class="method">Cold Brew, French Press</div>
+      </div>
+      <div class="grind-row">
+        <div class="index">02</div>
+        <div class="label"><span class="grind-swatch swatch-medium"></span>Medium</div>
+        <div class="method">V60, Vietnam Drip, Filter</div>
+      </div>
+      <div class="grind-row">
+        <div class="index">03</div>
+        <div class="label"><span class="grind-swatch swatch-fine"></span>Fine</div>
+        <div class="method">Tubruk, Espresso Base, Moka Pot</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Kata Mereka</div>
+      <h2>Bukan kami yang bilang enak.</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>Awalnya beli buat suami yang lagi kurangin kopi gara-gara asam lambung. Ternyata dia masih bisa minum ini tanpa keluhan. Lumayan manis juga jadi gula dikurangin.</p>
+        <div class="testi-meta">
+          <div class="testi-avatar">RA</div>
+          <div>
+            <div class="name">Rani A.</div>
+            <div class="ctx">Pembeli, Jakarta</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★☆</div>
+        <p>Rasanya enak, pas diteguk ada rasa khas gula aren gitu di V60. Packingnya rapi, cuma pengirimannya agak lama karena dari luar kota.</p>
+        <div class="testi-meta">
+          <div class="testi-avatar">DP</div>
+          <div>
+            <div class="name">Dimas P.</div>
+            <div class="ctx">Pembeli, Bandung</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>Udah repeat order ketiga kalinya. Saya pakai metode tubruk biasa di rumah, tetep enak dan gak terlalu asam kayak kopi lain yang pernah saya coba.</p>
+        <div class="testi-meta">
+          <div class="testi-avatar">SN</div>
+          <div>
+            <div class="name">Sari N.</div>
+            <div class="ctx">Pembeli, Tangerang</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="trust-row">
+      <div class="trust-item"><span class="dot">✓</span><span class="label">Halal Indonesia</span></div>
+      <div class="trust-item"><span class="dot">✓</span><span class="label">P-IRT Resmi Terdaftar</span></div>
+      <div class="trust-item"><span class="dot">✓</span><span class="label">100% Arabika Tanpa Campuran</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="eyebrow" style="justify-content:center;">Siap Coba?</div>
+  <h2>Titik Kopi Arabika Palintang, 200g.</h2>
+  <p>Pesan sekarang lewat WhatsApp, langsung dibalas oleh kami — bukan robot.</p>
+  <a class="btn btn-primary" href="https://wa.me/6285711167849?text=Halo%20Titik%20Kopi%2C%20saya%20mau%20pesan%20Arabika%20Palintang%20200g" target="_blank" rel="noopener">
+    Pesan via WhatsApp — Rp99.000 →
+  </a>
+  <a class="btn btn-ghost" href="https://s.shopee.co.id/30lnDwixBD" target="_blank" rel="noopener" style="margin-left:14px;">
+    Beli di Shopee
+  </a>
+</section>
+
+<footer>
+  <div style="display:flex; align-items:center; gap:10px;"><img src="assets/logo.jpg" alt="Titik Kopi" style="height:24px; width:auto; mix-blend-mode:multiply;"> © 2026 Titik Kopi — Awal Cita Rasa Sejati</div>
+  <div>WhatsApp: 0857-1116-7849</div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/6285711167849?text=Halo%20Titik%20Kopi%2C%20saya%20mau%20tanya%20produk" target="_blank" rel="noopener" aria-label="Chat WhatsApp">💬</a>
+
+<script>
+  const track = document.getElementById('carouselTrack');
+  const prevBtn = document.getElementById('carPrev');
+  const nextBtn = document.getElementById('carNext');
+  if(track && prevBtn && nextBtn){
+    const scrollByCard = () => {
+      const card = track.querySelector('.carousel-slide');
+      return card ? card.offsetWidth + 16 : 300;
+    };
+    prevBtn.addEventListener('click', () => track.scrollBy({left: -scrollByCard(), behavior:'smooth'}));
+    nextBtn.addEventListener('click', () => track.scrollBy({left: scrollByCard(), behavior:'smooth'}));
+  }
+</script>
+</body>
+</html>
